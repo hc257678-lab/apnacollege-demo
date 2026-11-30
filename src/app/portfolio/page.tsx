@@ -210,10 +210,10 @@ export default function PortfolioPage() {
                   key={category}
                   type="button"
                   onClick={() => setSelectedCategory(category)}
-                  className={`px-4 py-1.5 text-xs uppercase tracking-[0.18em] transition-colors ${
+                  className={`px-4 py-1.5 text-xs uppercase tracking-[0.18em] transition-all duration-300 ${
                     isActive
-                      ? "bg-neutral-900 text-white"
-                      : "border border-neutral-300 text-neutral-600 hover:border-neutral-900 hover:text-neutral-900"
+                      ? "border border-neutral-900 bg-neutral-900 text-white hover:bg-white hover:text-neutral-900"
+                      : "border border-neutral-300 text-neutral-600 hover:border-neutral-900 hover:bg-white hover:text-neutral-900"
                   }`}
                 >
                   {category}

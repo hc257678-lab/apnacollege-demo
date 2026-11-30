@@ -88,7 +88,7 @@ export default function ContactForm() {
       <div className="pt-2">
         <button
           type="submit"
-          className="inline-flex items-center justify-center bg-neutral-900 px-8 py-3.5 text-xs uppercase tracking-[0.22em] text-white transition-colors hover:bg-neutral-700"
+          className="inline-flex items-center justify-center border border-neutral-900 bg-neutral-900 px-8 py-3.5 text-xs uppercase tracking-[0.22em] text-white transition-all duration-300 hover:bg-white hover:text-neutral-900"
         >
           Send Inquiry
         </button>

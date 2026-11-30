@@ -7,13 +7,14 @@ import { useEffect, useState } from "react";
 const NAV_LINKS = [
   { href: "/#work", label: "Work" },
   { href: "/portfolio", label: "Archive" },
+  { href: "/new-template", label: "New Template" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
 
 export default function Navbar() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
+  const isHeroOverlay = pathname === "/" || pathname === "/new-template";
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -26,12 +27,20 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const isTransparent = isHome && !scrolled && !menuOpen;
+  if (
+    pathname === "/new-templete" ||
+    pathname.startsWith("/financerr") ||
+    pathname.startsWith("/secuger")
+  ) {
+    return null;
+  }
+
+  const isTransparent = isHeroOverlay && !scrolled && !menuOpen;
 
   return (
     <header
       className={`${
-        isHome ? "fixed" : "sticky"
+        isHeroOverlay ? "fixed" : "sticky"
       } inset-x-0 top-0 z-50 transition-all duration-300 ${
         isTransparent
           ? "border-b border-white/10 bg-black/20 backdrop-blur-md"
@@ -67,10 +76,10 @@ export default function Navbar() {
           ))}
           <Link
             href="/#contact"
-            className={`px-4 py-2 text-[11px] uppercase tracking-[0.2em] transition-colors ${
+            className={`px-4 py-2 text-[11px] uppercase tracking-[0.2em] transition-all duration-300 ${
               isTransparent
                 ? "border border-white/50 text-white hover:bg-white hover:text-neutral-900"
-                : "bg-neutral-900 text-white hover:bg-neutral-700"
+                : "border border-neutral-900 bg-neutral-900 text-white hover:bg-white hover:text-neutral-900"
             }`}
           >
             Book a Session
@@ -133,7 +142,7 @@ export default function Navbar() {
             <Link
               href="/#contact"
               onClick={() => setMenuOpen(false)}
-              className="mt-2 inline-block w-fit bg-neutral-900 px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] text-white"
+              className="mt-2 inline-block w-fit border border-neutral-900 bg-neutral-900 px-5 py-2.5 text-[11px] uppercase tracking-[0.2em] text-white transition-all duration-300 hover:bg-white hover:text-neutral-900"
             >
               Book a Session
             </Link>

@@ -225,7 +225,7 @@ export default function AboutPage() {
               </p>
               <Link
                 href="/contact"
-                className="mt-6 inline-block bg-neutral-900 px-7 py-3 text-xs uppercase tracking-[0.2em] text-white transition-colors hover:bg-neutral-700"
+                className="mt-6 inline-block border border-neutral-900 bg-neutral-900 px-7 py-3 text-xs uppercase tracking-[0.2em] text-white transition-all duration-300 hover:bg-white hover:text-neutral-900"
               >
                 Get in Touch
               </Link>
